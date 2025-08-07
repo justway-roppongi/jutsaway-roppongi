@@ -45,7 +45,7 @@
             height: 100%;
             background: 
                 linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,26,26,0.95) 100%),
-                url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80') center/cover no-repeat;
+                url('https://images.unsplash.com/photo-1580894894513-d242b3f5f769') center/cover no-repeat;
             z-index: -2;
         }
         
@@ -133,6 +133,16 @@
             width: 100%;
         }
         
+        /* ハンバーガーメニュー */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.8rem;
+        }
+        
         /* ヒーローセクション */
         .hero {
             height: 100vh;
@@ -153,7 +163,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1974&q=80') center/cover no-repeat;
+            background: url('https://images.unsplash.com/photo-1580894894513-d242b3f5f769') center/cover no-repeat;
             opacity: 0.3;
             z-index: -1;
         }
@@ -188,7 +198,6 @@
             margin-bottom: 30px;
             line-height: 1.2;
             letter-spacing: 1px;
-            text-transform: uppercase;
             background: linear-gradient(to right, var(--gold), var(--gold-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -315,7 +324,7 @@
             text-transform: uppercase;
         }
         
-        /* プランセクション */
+        /* プランセクション - 元の内容を反映 */
         .plans-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -325,10 +334,330 @@
         
         .plan-card {
             background: var(--black-light);
-            border-radius: 0;
+            border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
             transition: var(--transition);
             position: relative;
             border: 1px solid rgba(212, 175, 55, 0.1);
-            height: 100
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-15px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+        
+        .plan-header {
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(184, 134, 11, 0.1));
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .plan-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin: 15px 0;
+        }
+        
+        .plan-price span {
+            font-size: 1.2rem;
+            color: var(--gold-light);
+        }
+        
+        .plan-features {
+            padding: 30px;
+            flex-grow: 1;
+        }
+        
+        .plan-features ul {
+            list-style: none;
+        }
+        
+        .plan-features li {
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+        }
+        
+        .plan-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .plan-features li i {
+            color: var(--gold);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .plan-button {
+            display: block;
+            text-align: center;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            color: var(--black);
+            padding: 18px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .plan-button:hover {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+        }
+        
+        /* フッター */
+        footer {
+            background: var(--black-light);
+            padding: 70px 40px 30px;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+        
+        .copyright {
+            color: var(--gold-light);
+            font-size: 1rem;
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        
+        /* レスポンシブデザイン */
+        @media (max-width: 1100px) {
+            .hero h1 {
+                font-size: 3.8rem;
+            }
+            
+            .section-title h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .hero-content {
+                padding: 40px 20px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+            
+            .plans-container {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 100px 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .footer-logo {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-cocktail"></i>
+                BAR JASTAWAY
+            </div>
+            <nav class="nav-links">
+                <a href="#">ホーム</a>
+                <a href="#plans">プラン</a>
+                <a href="#contact">予約</a>
+            </nav>
+            <button class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ヒーローセクション -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>六本木で、特別な夜を</h1>
+            <p>貸切バー「JASTAWAY」で仲間と過ごすプレミアムな時間。個室・フロア貸切でカラオケも独占利用。</p>
+            <a href="#plans" class="cta-button">プランを見る <i class="fas fa-arrow-right"></i></a>
+            <div class="time-tag">
+                <i class="fas fa-clock"></i> 貸切時間帯: 19:00〜24:00（終電前まで）
+            </div>
+        </div>
+    </section>
+
+    <!-- プランセクション - 元の内容を保持 -->
+    <section id="plans">
+        <div class="section-title">
+            <h2>貸切プラン</h2>
+            <div class="subtitle">Choose Your Style</div>
+        </div>
+        
+        <div class="plans-container">
+            <!-- Aプラン -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Aプラン</div>
+                    <div class="plan-price">¥5,500<span>〜／人</span></div>
+                    <p>飲み放題（スナック付き）</p>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> スナック付き2時間飲み放題</li>
+                        <li><i class="fas fa-check-circle"></i> ショット別料金</li>
+                        <li><i class="fas fa-check-circle"></i> カラオケ無料</li>
+                        <li><i class="fas fa-check-circle"></i> 個室・フロア貸切対応</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="plan-button">このプランを予約</a>
+            </div>
+            
+            <!-- Bプラン -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">Bプラン</div>
+                    <div class="plan-price">¥6,500<span>〜／人</span></div>
+                    <p>飲み放題＋焼き鳥オードブル</p>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> 焼き鳥オードブル付き2時間飲み放題</li>
+                        <li><i class="fas fa-check-circle"></i> ショット別料金</li>
+                        <li><i class="fas fa-check-circle"></i> カラオケ無料</li>
+                        <li><i class="fas fa-check-circle"></i> 個室・フロア貸切対応</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="plan-button">このプランを予約</a>
+            </div>
+            
+            <!-- 貸切条件 -->
+            <div class="plan-card">
+                <div class="plan-header">
+                    <div class="plan-name">貸切条件</div>
+                </div>
+                <div class="plan-features">
+                    <ul>
+                        <li><i class="fas fa-users"></i> 個室貸切：6名〜（最大15名）</li>
+                        <li><i class="fas fa-building"></i> フロア貸切：20名〜（最大40名）</li>
+                        <li><i class="fas fa-microphone-alt"></i> フロア貸切未満：カラオケ共用（譲り合い制）</li>
+                        <li><i class="fas fa-smoking"></i> シーシャ：1台 ¥3,000〜（通常¥5,000）</li>
+                    </ul>
+                </div>
+                <a href="#contact" class="plan-button">詳細を確認</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-logo">
+                BAR JASTAWAY
+            </div>
+            
+            <p>六本木の隠れ家バーで、特別な夜を過ごしませんか？<br>貸切プランでプライベートな空間を提供いたします。</p>
+            
+            <div class="copyright">
+                &copy; 2025 BAR JASTAWAY. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ハンバーガーメニューの動作
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+        
+        // ヘッダースクロール時のスタイル変更
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.padding = '15px 0';
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+            } else {
+                header.style.padding = '25px 0';
+                header.style.background = 'rgba(10, 10, 10, 0.7)';
+            }
+        });
+        
+        // スムーズスクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                
+                // モバイルメニューを閉じる
+                if (window.innerWidth <= 768) {
+                    document.querySelector('.nav-links').style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
